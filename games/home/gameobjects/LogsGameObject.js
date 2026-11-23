@@ -1,6 +1,6 @@
 class LogsGameObject extends GameObject{
     constructor(){
-        super("Logs", ["Log"])
+        super("Logs", ["Log"], "default")
         this.addComponent(new LogsController())
         this.addComponent(new Polygon(), {fillStyle:"brown", points:[
             new Vector2(-55,-15),

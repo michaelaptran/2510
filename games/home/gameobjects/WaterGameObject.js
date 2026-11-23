@@ -1,6 +1,6 @@
 class WaterGameObject extends GameObject{
     constructor(){
-        super("Water",[])
+        super("Water",[],"default")
 
         this.addComponent(new WaterController())
 

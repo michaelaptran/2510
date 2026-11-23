@@ -7,6 +7,9 @@ class UpdateComponent extends Component{
     flashTimer = 0
     flashInterval = 0.15
     gameState = "playing"
+    checkpointPosition = new Vector2(0,2100)
+    checkpointReached = false
+    checkpointY = 200
 
 
 
@@ -17,6 +20,7 @@ class UpdateComponent extends Component{
     }
     fixedUpdate(){
         //console.log(Input.keysDown)
+
 
         if (Input.keysDownThisFrame.includes("ArrowUp")){
             this.transform.position.y = this.transform.position.y - this.jump
@@ -93,7 +97,7 @@ class UpdateComponent extends Component{
         }
 
         // Collision check for cars
-        const carGameObjects = GameObject.findGameObjectsWithTag("Wall")
+        const carGameObjects = GameObject.findGameObjectsWithTag("Car")
         for(const carGameObject of carGameObjects){
            const isCollision = Collisions.isCollisionPolygonPolygon(this.gameObject, carGameObject)
 
@@ -117,6 +121,13 @@ class UpdateComponent extends Component{
             }
 
         }
+        //Checkpoint 
+        if(!this.checkpointReached && this.transform.position.y <= this.checkpointY){
+            this.checkpointReached = true
+            this.checkpointPosition = new Vector2(0, 200)
+
+        }
+        
 
 
         Camera.main.transform.position = this.transform.position.clone()
@@ -135,7 +146,9 @@ class UpdateComponent extends Component{
         this.setFrogVisibility(true)
 
         //Reset frog position
-        this.gameObject.transform.position = new Vector2(0,500)
+        this.checkpointReached = false
+        this.checkpointPosition = new Vector2(0,2100)
+        this.trasnform.position = this.checkpointPosition.clone()
 
         //Reset game state
         this.gameState = "playing"
@@ -159,8 +172,7 @@ class UpdateComponent extends Component{
         this.health--
 
         //Respawn Frog
-        this.transform.position.x = 0
-        this.transform.position.y = 2100
+        this.transform.position = this.checkpointPosition.clone()
 
         if(this.health <= 0){
             this.health = 0
@@ -179,8 +191,10 @@ class UpdateComponent extends Component{
         this.setFrogVisibility(false)
     }
     onTriggerStay(other, minimumTransformVector){
+        console.log("trigger detected", other)
       if(other.name == "HealthCoinGameObject"){
         this.health = Math.min(this.health + 1, 3) // Increase health by 1, but not above 3
+        console.log("health increased")
         other.destroy()
       }
     }

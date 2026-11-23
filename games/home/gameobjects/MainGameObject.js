@@ -1,6 +1,6 @@
 class MainGameObject extends GameObject{
     constructor(){
-        super("Main")
+        super("Main", ["Main"], "default")
         this.addComponent(new UpdateComponent())
         this.addComponent(new Polygon(), {fillStyle:"green", points:[
             //Frog body 
@@ -17,6 +17,7 @@ class MainGameObject extends GameObject{
             new Vector2(-25,10),
         ]})
         this.addComponent(new Collider())
+        this.addComponent(new RigidBody())
     
 }
 }

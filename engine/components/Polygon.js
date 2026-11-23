@@ -3,6 +3,8 @@ class Polygon extends Component{
 
     points = []
 
+    alpha = 1
+
     draw(ctx) {
         let position = this.transform.position
 
@@ -10,10 +12,7 @@ class Polygon extends Component{
         //Signaling to the context that I'm going to draw something
         ctx.save()
 
-        //Set center of our object
-        //ctx.translate(this.transform.position.x, this.transform.position.y)
-        //ctx.scale(this.transform.scale.x, this.transform.scale.y)
-        //ctx.rotate(this.transform.rotation)
+        ctx.globalAlpha = this.alpha
 
         ctx.beginPath()
         for(const point of this.points){

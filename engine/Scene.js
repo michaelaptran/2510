@@ -43,7 +43,7 @@ class Scene {
             let matrix = new DOMMatrix()
             matrix.translateSelf(Engine.canvas.width/2, Engine.canvas.height/2)
             if(Engine.cameraWidthInWorldSpace){
-            const scalar = Engine.cameraWidthInWorldSpace / Engine.canvas.width
+            const scalar = Engine.cameraWidthInWorldSpace / (Engine.canvas.width - Engine.letterBoxingWidth)
             matrix.scaleSelf(1 / scalar, 1 / scalar)
         }
             matrix.multiplySelf(Camera.main.transform.getWorldMatrix().inverse())
@@ -62,6 +62,11 @@ class Scene {
             for(let j = i + 1; j < collidable.length; j++){
                 const one = collidable[i]
                 const two = collidable[j]
+
+                //Continue if they are noti n my collision layers list
+                if(Engine.collisionLayers.length > 0 &&!Engine.collisionLayers.some(pair=>(pair[0] == one.layer && pair[1] == two.layer) || (pair[0] == two.layer && pair[1] == one.layer))){
+                    continue
+                }
                 if(!one.getComponent(RigidBody) && !two.getComponent(RigidBody)){
                     continue
                 }
@@ -138,8 +143,8 @@ class Scene {
         ctx.translate(Engine.canvas.width / 2, Engine.canvas.height / 2)
 
         if(Engine.cameraWidthInWorldSpace){
-            const scalar = Engine.cameraWidthInWorldSpace / Engine.canvas.width
-            ctx.scale(scalar, scalar)
+            const scalar = Engine.cameraWidthInWorldSpace / (Engine.canvas.width - Engine.letterBoxingWidth)
+            ctx.scale(1 /scalar, 1 / scalar)
         }
 
 

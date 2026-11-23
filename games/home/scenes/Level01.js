@@ -138,7 +138,7 @@ constructor() {
     car32.getComponent(CarController).speed = 550
 
     // Spawn health coin object
-    this.instantiate(new HealthCoinGameObject(), new Vector2(-300, 500), Math.random() * 360)
+    this.instantiate(new HealthCoinGameObject(), new Vector2(-300, 2100), Math.random() * 360)
 
     let car33 = this.instantiate(new CarGameObject(), new Vector2(-1100, 500))
     car33.getComponent(CarController).direction = 1
