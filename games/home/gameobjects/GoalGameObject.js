@@ -10,7 +10,7 @@ class GoalGameObject extends GameObject{
              ]
             })
 
-        this.addComponent(new Collider(), {
+        this.addComponent(new Collider(), {isTrigger: true}, {
             points:[
                 new Vector2(-100,-25),
                 new Vector2(100,-25),

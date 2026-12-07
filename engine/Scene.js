@@ -63,7 +63,7 @@ class Scene {
                 const one = collidable[i]
                 const two = collidable[j]
 
-                //Continue if they are noti n my collision layers list
+                //Continue if they are nothing in my collision layers list
                 if(Engine.collisionLayers.length > 0 &&!Engine.collisionLayers.some(pair=>(pair[0] == one.layer && pair[1] == two.layer) || (pair[0] == two.layer && pair[1] == one.layer))){
                     continue
                 }

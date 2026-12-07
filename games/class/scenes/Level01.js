@@ -1,6 +1,6 @@
 class Level01 extends Scene{
     constructor(){
-        super("white")
+        super()
         // this.instantiate(new MainGameObject(), new Vector2(875,800))
         this.instantiate(new EnemyGameObject(), new Vector2(25,150), Math.PI)
         // this.instantiate(new PointsGameObject(), new Vector2(10,25))

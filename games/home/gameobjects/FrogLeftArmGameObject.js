@@ -3,7 +3,7 @@ class FrogLeftArm extends GameObject {
         super("FrogLeftArm");
 
         this.addComponent(new Polygon(), {
-            fillStyle: "green",
+            fillStyle: "purple",
             points: [
                 new Vector2(-5, -4),
                 new Vector2(-15, -12),

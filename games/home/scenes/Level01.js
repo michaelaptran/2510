@@ -3,8 +3,21 @@ class Level01 extends Scene{
 constructor() {
     super()
 
+    this.instantiate(new HeartUIGameObject())
     // Road Level
     this.instantiate(new RoadGameObject(), new Vector2(0, 0))
+    const startGrass = this.instantiate(new GrassGameObject())
+    startGrass.transform.scale = new Vector2(4000,100)
+    this.instantiate(startGrass, new Vector2(0,2100))
+
+    //The roadlines (for loop)
+    for (let y = 1850; y >= 300; y -= 100) {
+    this.instantiate(
+        new RoadLineGameObject(),
+        new Vector2(0, y)
+    )
+}
+
 
     let car1 = this.instantiate(new CarGameObject(), new Vector2(-1100, 1800))
     car1.getComponent(CarController).direction = 1
@@ -138,7 +151,7 @@ constructor() {
     car32.getComponent(CarController).speed = 550
 
     // Spawn health coin object
-    this.instantiate(new HealthCoinGameObject(), new Vector2(-300, 2100), Math.random() * 360)
+    this.instantiate(new HealthCoinGameObject(), new Vector2(600, 500), Math.random() * 360)
 
     let car33 = this.instantiate(new CarGameObject(), new Vector2(-1100, 500))
     car33.getComponent(CarController).direction = 1
@@ -155,6 +168,11 @@ constructor() {
     let car36 = this.instantiate(new CarGameObject(), new Vector2(500, 400))
     car36.getComponent(CarController).direction = -1
     car36.getComponent(CarController).speed = 250
+
+    // Checkpoint grass
+    const checkpointGrass = this.instantiate(new GrassGameObject())
+    checkpointGrass.transform.scale = new Vector2(4000,100)
+    this.instantiate(checkpointGrass, new Vector2(0,100))
 
 
     // Water Level
