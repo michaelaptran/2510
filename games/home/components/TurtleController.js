@@ -1,14 +1,16 @@
 class TurtleController extends Component{
-
+    
     direction = 1
     speed = 300
-
     state = "swimming"
     stateTimer = 0
-
     swimmingDuration = 4
     warningDuration = 1
     submergedDuration = 2
+
+    start(){
+        
+    }
 
     update(){
 

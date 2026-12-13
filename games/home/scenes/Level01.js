@@ -6,13 +6,10 @@ constructor() {
     this.instantiate(new HeartUIGameObject())
     // Road Level
     this.instantiate(new RoadGameObject(), new Vector2(0, 0))
-    const startGrass = this.instantiate(
-    new GrassGameObject(), new Vector2(0, 2100)
-    )
+    const startGrass = this.instantiate(new GrassGameObject(), new Vector2(0, 2100))
     startGrass.transform.scale = new Vector2(4000, 100)
 
     //The roadlines 
-    // Road lines
     this.instantiate(new RoadLineGameObject(), new Vector2(0, 1850))
     this.instantiate(new RoadLineGameObject(), new Vector2(0, 1750))
     this.instantiate(new RoadLineGameObject(), new Vector2(0, 1650))
@@ -182,10 +179,7 @@ constructor() {
     car36.getComponent(CarController).speed = 250
 
     // Checkpoint grass
-    // Checkpoint grass
-    const checkpointGrass = this.instantiate(
-    new GrassGameObject(), new Vector2(0, -100)
-    )
+    const checkpointGrass = this.instantiate(new GrassGameObject(), new Vector2(0, -100))
     checkpointGrass.transform.scale = new Vector2(4000, 400)
 
 
@@ -229,44 +223,34 @@ constructor() {
 
     // Third row - Submerging turtles
 
-    let turtle1 = this.instantiate(
-        new TurtleGameObject(), new Vector2(-1600, -800)
-    )
+    let turtle1 = this.instantiate(new TurtleGameObject(), new Vector2(-1600, -800))
     turtle1.getComponent(TurtleController).direction = 1
     turtle1.getComponent(TurtleController).speed = 250
     turtle1.transform.scale = new Vector2(3, 1)
 
 
-    let turtle2 = this.instantiate(
-        new TurtleGameObject(), new Vector2(-800, -800)
-    )
+    let turtle2 = this.instantiate(new TurtleGameObject(), new Vector2(-800, -800))
     turtle2.getComponent(TurtleController).direction = 1
     turtle2.getComponent(TurtleController).speed = 250
     turtle2.getComponent(TurtleController).stateTimer = 1
     turtle2.transform.scale = new Vector2(3, 1)
 
 
-    let turtle3 = this.instantiate(
-        new TurtleGameObject(), new Vector2(0, -800)
-    )
+    let turtle3 = this.instantiate(new TurtleGameObject(), new Vector2(0, -800))
     turtle3.getComponent(TurtleController).direction = 1
     turtle3.getComponent(TurtleController).speed = 250
     turtle3.getComponent(TurtleController).stateTimer = 2
     turtle3.transform.scale = new Vector2(3, 1)
 
 
-    let turtle4 = this.instantiate(
-        new TurtleGameObject(), new Vector2(800, -800)
-    )
+    let turtle4 = this.instantiate(new TurtleGameObject(), new Vector2(800, -800))
     turtle4.getComponent(TurtleController).direction = 1
     turtle4.getComponent(TurtleController).speed = 250
     turtle4.getComponent(TurtleController).stateTimer = 3
     turtle4.transform.scale = new Vector2(3, 1)
 
 
-    let turtle5 = this.instantiate(
-        new TurtleGameObject(), new Vector2(1600, -800)
-    )
+    let turtle5 = this.instantiate(new TurtleGameObject(), new Vector2(1600, -800))
     turtle5.getComponent(TurtleController).direction = 1
     turtle5.getComponent(TurtleController).speed = 250
     turtle5.getComponent(TurtleController).stateTimer = 0.5

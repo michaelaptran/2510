@@ -6,13 +6,13 @@ class StartScreen extends Scene {
         let title = new GameObject("StartTitle")
 
         title.addComponent(new MultiLineTextLabel(), {
-            text: "FROGGER",
+            text: "TURTLE COME HOME",
             fillStyle: "limegreen",
-            font: "bold 140px Arial",
-            maxWidth: 1200
+            font: "bold 120px Arial",
+            maxWidth: 1600
         })
 
-        this.instantiate(title, new Vector2(-350, -350))
+        this.instantiate(title, new Vector2(-600, -350))
 
         // Game objective
         let objective = new GameObject("Objective")
@@ -21,10 +21,10 @@ class StartScreen extends Scene {
             text: "Cross the road, survive the river, and get to the lilypad!",
             fillStyle: "white",
             font: "50px Arial",
-            maxWidth: 1000
+            maxWidth: 1400
         })
 
-        this.instantiate(objective, new Vector2(-420, -140))
+        this.instantiate(objective, new Vector2(-550, -140))
 
         // Controls
         let controls = new GameObject("Controls")

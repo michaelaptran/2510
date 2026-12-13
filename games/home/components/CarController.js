@@ -1,6 +1,11 @@
 class CarController extends Component{
     direction = 1
     speed = 120
+
+    start(){
+
+    }
+
     update(){
     this.transform.position.x += Time.deltaTime * this.speed * this.direction
         //Moving right: reset
