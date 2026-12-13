@@ -8,5 +8,6 @@ class LogsGameObject extends GameObject{
             new Vector2(55,15),
             new Vector2(55,-15),
         ]})
+        this.addComponent(new Collider(), {isTrigger: true})
     }
 }

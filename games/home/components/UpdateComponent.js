@@ -10,6 +10,7 @@ class UpdateComponent extends Component{
     checkpointPosition = new Vector2(0,2100)
     checkpointReached = false
     checkpointY = 200
+    currentLog = null
 
 
 
@@ -19,7 +20,10 @@ class UpdateComponent extends Component{
 
     }
     fixedUpdate(){
+
+        this.currentLog = null
         //console.log(Input.keysDown)
+
 
 
         if (Input.keysDownThisFrame.includes("ArrowUp")){
@@ -68,32 +72,47 @@ class UpdateComponent extends Component{
             }
         }
 
+        //Collision check for logs and turtles
+        if(this.currentLog !== null){
+            let platformController
 
-        let myPosition = this.transform.position
+            if(this.currentLog.tags.includes("Log")){
+                platformController = this.currentLog.getComponent(LogsController)
+            }
 
-        let logGameObjects = GameObject.findGameObjectsWithTag("Log")
-        let onLog = false
+            else if(this.currentLog.tags.includes("Turtle")){
+                platformController = this.currentLog.getComponent(TurtleController)
 
-        for (const log of logGameObjects){
-            let logPosition = log.transform.position
+                // Recheck safety in case the turtle just submerged
+                if(!platformController.isSafe()){
+                    this.currentLog = null
+                    platformController = null
+                }
+            }
 
-            let distanceX = Math.abs(myPosition.x - logPosition.x)
-            let distanceY = Math.abs(myPosition.y - logPosition.y)
-            if(distanceX < 55 && distanceY < 35){
-                onLog = true
-                let logController = log.getComponent(LogsController)
-                //Moving frog with log
-                this.transform.position.x += Time.deltaTime * logController.speed * logController.direction
-                break
+            // Move frog with the platform
+            if(platformController){
+                this.transform.position.x +=
+                    Time.deltaTime *
+                    platformController.speed *
+                    platformController.direction
             }
         }
 
-        //Checking whether the frog is in the river 
-        let inWater = this.transform.position.y < -500 && this.transform.position.y > -1200
+        // Check whether the frog is in the river
+        let inWater = this.transform.position.y < -500 &&
+                    this.transform.position.y > -1700
 
-        if(inWater && !onLog){
-            //Spawns frog back at starting position
-            this.takeDamage()
+        // Drowning
+        if(inWater && this.currentLog === null){
+
+            if(this.isInvulnerable){
+                this.transform.position =
+                    this.checkpointPosition.clone()
+            }
+            else{
+                this.takeDamage()
+            }
         }
 
         // Collision check for cars
@@ -110,17 +129,6 @@ class UpdateComponent extends Component{
 
         }
 
-        //Check for collision with goal
-        const goalGameObjects = GameObject.findGameObjectsWithTag("Goal")
-        for(const goalGameObject of goalGameObjects){
-            const isCollision = Collisions.isCollisionPolygonPolygon(this.gameObject, goalGameObject)
-            if(isCollision){
-                this.gameState = "gamewon"
-                console.log("You won!")
-                break
-            }
-
-        }
         //Checkpoint 
         if(!this.checkpointReached && this.transform.position.y <= this.checkpointY){
             this.checkpointReached = true
@@ -191,11 +199,40 @@ class UpdateComponent extends Component{
         this.setFrogVisibility(false)
     }
     onTriggerStay(other, minimumTransformVector){
-        console.log("trigger detected", other)
-      if(other.name == "HealthCoinGameObject"){
-        this.health = Math.min(this.health + 1, 3) // Increase health by 1, but not above 3
-        console.log("health increased")
-        other.destroy()
-      }
+
+    // Check for logs
+    if(other.tags.includes("Log")){
+        if(this.currentLog === null){
+            this.currentLog = other
+        }
     }
+
+    // Check for turtles
+    if(other.tags.includes("Turtle")){
+
+        let turtleController =
+            other.getComponent(TurtleController)
+
+        if(turtleController.isSafe()){
+            if(this.currentLog === null){
+                this.currentLog = other
+            }
+        }
+    }
+
+
+    // Check for health coin
+    if(other.name == "HealthCoinGameObject"){
+        this.health = Math.min(this.health + 1, 3)
+
+        console.log("health increased")
+
+        other.destroy()
+    }
+    // Check for goal collision
+    if(other.tags.includes("Goal")){
+        this.gameState = "gamewon"
+        console.log("You won!")
+    }
+}
 }

@@ -1,5 +1,5 @@
 class RoadLine extends Component{
-    width = 2200
+    width = 4200
     lineWidth = 8
     dashLength = 80
     gapLength = 60
@@ -10,7 +10,7 @@ class RoadLine extends Component{
 
         ctx.strokeStyle = this.strokeStyle
         ctx.lineWidth = this.lineWidth
-        
+
         // Set the line dash pattern
         ctx.setLineDash([this.dashLength, this.gapLength])
 

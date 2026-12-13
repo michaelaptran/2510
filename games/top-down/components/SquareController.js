@@ -31,6 +31,6 @@ class SquareController extends Component {
 
 
 onCollisionStay(other, mtx){
-  SceneManager.nextScene = OpeningScene
+  SceneManager.nextScene = ClosingScene
 }
 }

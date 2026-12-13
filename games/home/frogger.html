@@ -49,11 +49,14 @@
         <script src="./gameObjects/RoadGameObject.js"></script>
         <script src="./gameObjects/WaterGameObject.js"></script>
         <script src="./gameObjects/HeartUIGameObject.js"></script>
+        <script src="./gameObjects/RoadLineGameObject.js"></script>
+        <script src="./gameObjects/GrassGameObject.js"></script>
 
         
         <script src="./components/CarController.js"></script>
-        <script src="./components/ForestController.js"></script>
+        <script src="./components/RoadLine.js"></script>
         <script src="./components/LevelController.js"></script>
+        <script src="./components/StartScreenController.js"></script>
         <script src="./components/LogsController.js"></script>
         <script src="./components/RestartController.js"></script>
         <script src="./components/RoadController.js"></script>
@@ -61,6 +64,7 @@
         <script src="./components/WaterController.js"></script>
         <script src="./components/HeartUIController.js"></script>
 
+        <script src="./scenes/StartScreen.js"></script>
         <script src="./scenes/GenericLevel.js"></script>
         <script src="./scenes/Level01.js"></script>
         <script src="./scenes/GameOverScreen.js"></script>
@@ -81,11 +85,11 @@
      
 
 
-        Engine.start(Level01, Settings)
+        Engine.start(StartScreen, Settings)
 
         </script>
-    <script src="gameObjects/GrassGameObject.js"></script>
-    <script src="gameObjects/RoadLineGameObject.js"></script>
-    <script src="components/RoadLine.js"></script>
+    
+    <script src="gameObjects/TurtleGameObject.js"></script>
+    <script src="components/TurtleController.js"></script>
     </body>
 </html>
